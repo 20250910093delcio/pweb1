@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEB ALUMNI</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    
+    <header>
+        <h1>FAKULTASI ILMU KOMPUTER</h1>
+        <h2>UNIVERSITAS KUNINGGAN</h2>
+        <p>Alamat: Jl. Pramuka No.67, Purwaningan, Kec. Kuningan, Kab. Kuningan, Jawa Barat 45512</p>
+    </header>
+
+    <main>
+        <h2>WEB ALUMNI</h2>
+        <div class="pencarian">
+            <input type="text" id="search" placeholder="cari alumni berdasarkan nama atau jurusan" onkeyup="cariAlumni()">
+            <button onclick="cariAlumni()">Cari</button>
+        </div>
+
+
+        <table id="listAlumni">
+            <caption>DAFTAR ALUMNI</caption>
+            <thead>
+                <tr>
+                    <td>NO</td>
+                    <td>NAMA</td>
+                    <td>JURUSAN/HOME BASE</td>
+                    <td>RUMPUN KEILMUAN</td>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>1.</td>
+                    <td>Tito Surigiharto,M.Eng.</td>
+                    <td>Teknik Informatika</td>
+                    <td>Computer Engineering</td>
+                </tr>
+                <tr>
+                    <td>2.</td>
+                    <td>Erik Kurniadi,M.Kom</td>
+                    <td>Sistem Informasi</td>
+                    <td>Sistem Informasi</td>
+                </tr>
+                <tr>
+                    <td>3.</td>
+                    <td>Jerri D. Rahajaan,M.Kom</td>
+                    <td>Desing Komunikasi</td>
+                    <td>Seni,Desing,& Media</td>
+                </tr>
+                <tr>
+                    <td>4.</td>
+                    <td>Panji Novantara,M.T</td>
+                    <td>Teknik Informatika</td>
+                    <td>Computer Science</td>
+                </tr>
+                <tr>
+                    <td>5.</td>
+                    <td>Panji Novantara,M.T</td>
+                    <td>Teknik Sipil</td>
+                    <td>Teknik Sipil</td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+
+            <footer>
+                &copy;2025 FAKULTASI ILMU KOMPUTER-UNIVERSITAS KUNINGAN 
+            </footer>
+
+            <script>
+        // ==============================================
+        // Fungsi Pencarian Alumni
+        // ==============================================
+        function cariAlumni() {
+            let kataKunci = document.getElementById('search').value.toLowerCase();
+            let tabel = document.getElementById('listAlumni');
+            let semuaBaris = tabel.getElementsByTagName('tr');
+
+            for (let i = 1; i < semuaBaris.length; i++) {
+                let isiBaris = semuaBaris[i].textContent.toLowerCase();
+                if (isiBaris.includes(kataKunci)) {
+                    semuaBaris[i].classList.remove('sembunyi');
+                } else {
+                    semuaBaris[i].classList.add('sembunyi');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
